@@ -5,27 +5,12 @@ import {
   ChevronDown, ShieldCheck, AlertTriangle,
 } from "lucide-react";
 
-/* ---------------------------------------------------------------- */
-/*  Fonts                                                             */
-/* ---------------------------------------------------------------- */
-function useFonts() {
-  useEffect(() => {
-    if (document.getElementById("dardy-fonts")) return;
-    const link = document.createElement("link");
-    link.id = "dardy-fonts";
-    link.rel = "stylesheet";
-    link.href =
-      "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap";
-    document.head.appendChild(link);
-  }, []);
-}
-
-const serif = "'Fraunces', Georgia, 'Times New Roman', serif";
-const sans = "'Inter', -apple-system, sans-serif";
+export const serif = "'Fraunces', Georgia, 'Times New Roman', serif";
+export const sans = "'Inter', -apple-system, sans-serif";
 
 /* Palette — every text color passes WCAG AA (4.5:1) on both bg and surface.
    An accessibility company's own site has to pass its own audit. */
-const C = {
+export const C = {
   ink: "#241A10",
   text: "#3A2E20",
   body: "#5B4C3A",   // 6.8:1 on surface
@@ -37,9 +22,9 @@ const C = {
   line: "rgba(42,30,19,0.1)",
 };
 
-const MAIL_SCAN =
+export const MAIL_SCAN =
   "mailto:hello@dardy.co?subject=Free%20accessibility%20check&body=Store%20URL%3A%20";
-const MAIL_SNAPSHOT =
+export const MAIL_SNAPSHOT =
   "mailto:hello@dardy.co?subject=Accessibility%20Snapshot&body=Store%20URL%3A%20";
 
 function rafThrottle(fn) {
@@ -70,7 +55,7 @@ function Reveal({ children, delay = 0, className = "", blur = false }) {
   return (
     <div
       ref={ref}
-      className={className}
+      className={`reveal ${className}`}
       style={{
         opacity: visible ? 1 : 0,
         filter: blur ? (visible ? "blur(0px)" : "blur(7px)") : undefined,
@@ -87,7 +72,7 @@ function Reveal({ children, delay = 0, className = "", blur = false }) {
 
 /* Renders a real <a> when given href (no more <button> inside <a>,
    and no buttons that do nothing). */
-function MagneticButton({ children, variant = "primary", className = "", href, ...rest }) {
+export function MagneticButton({ children, variant = "primary", className = "", href, ...rest }) {
   const ref = useRef(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [pressed, setPressed] = useState(false);
@@ -137,7 +122,7 @@ function MagneticButton({ children, variant = "primary", className = "", href, .
   );
 }
 
-function SectionLabel({ color = C.accent, children }) {
+export function SectionLabel({ color = C.accent, children }) {
   return <p className="text-[13px] tracking-widest uppercase" style={{ fontFamily: sans, color }}>{children}</p>;
 }
 
@@ -173,11 +158,11 @@ const cardAlt = { background: C.surface, border: `1px solid ${C.line}` };
 /*  Nav                                                                */
 /* ---------------------------------------------------------------- */
 const NAV_LINKS = [
-  { label: "How it works", href: "#method" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Sample report", href: "#sample" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "How it works", href: "/#method" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Sample report", href: "/#sample" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 function Nav() {
@@ -210,7 +195,7 @@ function Nav() {
         className="nav-bar max-w-5xl mx-auto flex items-center justify-between rounded-full px-3 py-3"
         style={{ backdropFilter: "blur(20px) saturate(180%)", WebkitBackdropFilter: "blur(20px) saturate(180%)", border: "1px solid rgba(42,30,19,0.08)" }}
       >
-        <a href="#top" className="pl-4 text-[19px] font-semibold" style={{ fontFamily: serif, color: C.ink }}>
+        <a href="/" className="pl-4 text-[19px] font-semibold" style={{ fontFamily: serif, color: C.ink }}>
           Dardy<span className="sr-only"> home</span>
         </a>
 
@@ -442,8 +427,8 @@ function Problem() {
 /* ---------------------------------------------------------------- */
 const STATS = [
   { value: "3,117", label: "federal website accessibility lawsuits filed in the US in 2025, up 27% from 2024." },
-  { value: "#1", label: "Retail and e-commerce are the most targeted sectors. New York, Florida and California lead." },
-  { value: "~25%", label: "of 2024 lawsuits named an overlay widget as a barrier, not a fix." },
+  { value: "#1", label: "Retail and e-commerce are the most targeted sectors. New York, Florida and Illinois had the most federal cases in 2025." },
+  { value: "~25%", label: "of 2024 lawsuits hit companies that already had an accessibility widget on their site." },
   { value: "30–40%", label: "of issues is all automated scanners find. The rest needs a human." },
 ];
 
@@ -466,7 +451,9 @@ function WhyNow() {
           ))}
         </div>
         <p className="mt-6 text-[12px] text-center" style={{ fontFamily: sans, color: C.muted }}>
-          Sources: AccessibilityChecker 2025 lawsuit report; WebAbility overlay lawsuit analysis.
+          Sources:{" "}
+          <a className="underline underline-offset-4" href="https://www.adatitleiii.com/2026/03/federal-court-website-accessibility-lawsuit-filings-bounce-back-in-2025/">Seyfarth Shaw, 2025 federal filings</a>;{" "}
+          <a className="underline underline-offset-4" href="https://blog.usablenet.com/2024-digital-accessibility-lawsuit-report-relased-insights-for-2025">UsableNet, 2024 lawsuit report</a>.
         </p>
       </div>
     </section>
@@ -606,6 +593,11 @@ function Pricing() {
           <SectionTitle>Start small. Fix what matters. Stay fixed.</SectionTitle>
           <p className="mt-5 text-[15px] max-w-xl mx-auto leading-[1.7]" style={{ fontFamily: sans, color: C.body }}>
             Fixed prices in USD. No long contracts, no overlay subscriptions.
+          </p>
+          <p className="mt-3 text-[14px]" style={{ fontFamily: sans, color: C.body }}>
+            <a href="/shopify-accessibility-audit/" className="underline underline-offset-4" style={{ color: C.accent }}>What a Shopify accessibility audit covers</a>
+            {" "}·{" "}
+            <a href="/shopify-accessibility-audit-cost/" className="underline underline-offset-4" style={{ color: C.accent }}>What audits cost</a>
           </p>
         </Reveal>
         <div className="mt-16 grid lg:grid-cols-3 gap-5">
@@ -871,7 +863,7 @@ function Comparison() {
         </Reveal>
         <Reveal delay={180}>
           <p className="mt-14 text-[16px] text-center max-w-lg mx-auto leading-snug" style={{ fontFamily: serif, color: C.ink }}>
-            The FTC fined one overlay vendor $1 million over misleading claims. A toolbar can't fix the code underneath.
+            The FTC ordered one overlay vendor to pay $1 million over misleading claims. A toolbar can't fix the code underneath.
           </p>
         </Reveal>
       </div>
@@ -884,7 +876,7 @@ function Comparison() {
 /* ---------------------------------------------------------------- */
 const FAQS = [
   { q: "What is WCAG 2.2 AA?", a: "The Web Content Accessibility Guidelines are the standard courts, regulators and demand letters point to. Level AA is the level most of them expect. We test your store against version 2.2, the latest." },
-  { q: "We already have an accessibility widget. Isn't that enough?", a: "Usually not. About 25% of 2024 lawsuits named a widget or overlay as a barrier. A widget sits on top of the page and doesn't change the code underneath. We're happy to check 3 errors on your store with the widget turned on." },
+  { q: "We already have an accessibility widget. Isn't that enough?", a: "Usually not. About 25% of 2024 lawsuits were against companies that already had a widget on their site. A widget sits on top of the page and doesn't change the code underneath. We're happy to check 3 errors on your store with the widget turned on." },
   { q: "We're a small store. Could we really be targeted?", a: "Small stores are frequent targets, because demand letters are cheap to send. But the bigger reason is simple: if a shopper can't use your checkout, you lose the sale." },
   { q: "Is this legal advice? Will it make us lawsuit-proof?", a: "No and no. Dardy does technical testing and fixes, not legal work, and nobody can honestly promise lawsuit protection. What we give you is a store tested against WCAG 2.2 AA and dated records of every test and fix." },
   { q: "We got a demand letter. Can you help?", a: "Talk to your lawyer first. We can then do a fast audit and fixes to support them, with the lawyer leading." },
@@ -923,6 +915,7 @@ function FAQ() {
                   </h3>
                   <div
                     id={`faq-panel-${i}`}
+                    className="faq-panel"
                     role="region"
                     aria-labelledby={`faq-btn-${i}`}
                     hidden={!isOpen}
@@ -979,18 +972,18 @@ function Footer() {
         <nav aria-label="Footer">
           <h2 className="text-[11px] tracking-widest uppercase mb-4 font-normal" style={{ fontFamily: sans, color: C.muted }}>Navigate</h2>
           <ul className="flex flex-col gap-3 text-[13.5px]" style={{ fontFamily: sans, color: C.body }}>
-            <li><a href="#method" className="nav-link">How it works</a></li>
-            <li><a href="#pricing" className="nav-link">Pricing</a></li>
-            <li><a href="#sample" className="nav-link">Sample report</a></li>
-            <li><a href="#faq" className="nav-link">FAQ</a></li>
+            <li><a href="/#method" className="nav-link">How it works</a></li>
+            <li><a href="/shopify-accessibility-audit/" className="nav-link">Shopify accessibility audit</a></li>
+            <li><a href="/shopify-accessibility-audit-cost/" className="nav-link">Audit cost guide</a></li>
+            <li><a href="/#pricing" className="nav-link">Pricing</a></li>
+            <li><a href="/#sample" className="nav-link">Sample report</a></li>
+            <li><a href="/#faq" className="nav-link">FAQ</a></li>
           </ul>
         </nav>
         <div>
           <h2 className="text-[11px] tracking-widest uppercase mb-4 font-normal" style={{ fontFamily: sans, color: C.muted }}>Connect</h2>
           <ul className="flex flex-col gap-3 text-[13.5px]" style={{ fontFamily: sans, color: C.body }}>
             <li><a href="mailto:hello@dardy.co" className="nav-link">hello@dardy.co</a></li>
-            {/* Put your real LinkedIn URL here, or delete this line */}
-            <li><a href="https://www.linkedin.com/" className="nav-link">LinkedIn</a></li>
             <li>Remote-first</li>
           </ul>
         </div>
@@ -1008,11 +1001,7 @@ function Footer() {
 /* ---------------------------------------------------------------- */
 /*  App                                                                 */
 /* ---------------------------------------------------------------- */
-export default function Dardy() {
-  useFonts();
-  return (
-    <div style={{ background: C.bg, minHeight: "100vh", fontFamily: sans }}>
-      <style>{`
+const GLOBAL_CSS = `
         html { scroll-behavior: smooth; }
         body { position: relative; }
 
@@ -1054,25 +1043,42 @@ export default function Dardy() {
           html { scroll-behavior: auto; }
           *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }
-      `}</style>
+      `;
+
+export function Layout({ children }) {
+  return (
+    <div style={{ background: C.bg, minHeight: "100vh", fontFamily: sans }}>
+      {/* dangerouslySetInnerHTML: React would escape the CSS in the prerendered HTML */}
+      <style dangerouslySetInnerHTML={{ __html: GLOBAL_CSS }} />
       <a href="#main" className="skip-link">Skip to main content</a>
       <div className="grain-overlay" aria-hidden="true" />
       <div className="vignette-overlay" aria-hidden="true" />
       <Nav />
       <main id="main" tabIndex={-1}>
-        <Hero />
-        <Problem />
-        <WhyNow />
-        <Methodology />
-        <Pricing />
-        <Sample />
-        <WhoWeHelp />
-        <Limits />
-        <Comparison />
-        <FAQ />
-        <CTA />
+        {children}
       </main>
       <Footer />
     </div>
   );
 }
+
+export default function Home() {
+  return (
+    <Layout>
+      <Hero />
+      <Problem />
+      <WhyNow />
+      <Methodology />
+      <Pricing />
+      <Sample />
+      <WhoWeHelp />
+      <Limits />
+      <Comparison />
+      <FAQ />
+      <CTA />
+    </Layout>
+  );
+}
+
+/* Single source of truth for the prices used in structured data. */
+export { PLANS };

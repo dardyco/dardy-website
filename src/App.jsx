@@ -276,7 +276,7 @@ function Hero() {
 
           <Reveal delay={80} blur>
             <h1 className="font-semibold leading-[1.05] text-[40px] sm:text-[54px] lg:text-[62px]" style={{ fontFamily: serif, color: C.ink, letterSpacing: "-0.02em" }}>
-              Some shoppers can't use your checkout.{" "}
+              Some shoppers can't buy from your store.{" "}
               <span style={{ color: C.accent, fontStyle: "italic" }}>We fix that.</span>
             </h1>
           </Reveal>

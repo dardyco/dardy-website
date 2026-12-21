@@ -5,14 +5,17 @@ export const MAIL_SCAN =
 export const MAIL_SNAPSHOT =
   "mailto:hello@dardy.co?subject=Accessibility%20Snapshot&body=Store%20URL%3A%20";
 
+export const MAIL_AGENCY =
+  "mailto:hello@dardy.co?subject=Free%20audit%20of%20one%20client%20site&body=Client%20store%20URL%3A%20";
+
 /* ---------------------------------------------------------------- */
 /*  Header and footer                                                 */
 /* ---------------------------------------------------------------- */
 const NAV_LINKS = [
   { label: "How it works", href: "/#method" },
-  { label: "Sample report", href: "/#sample" },
   { label: "Pricing", href: "/#pricing" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "For agencies", href: "/shopify-agencies/" },
+  { label: "About", href: "/about/" },
 ];
 
 function Header() {
@@ -55,6 +58,8 @@ function Footer() {
               <li><a href="/#sample">Sample report</a></li>
               <li><a href="/#pricing">Pricing</a></li>
               <li><a href="/#faq">FAQ</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/shopify-agencies/">For agencies</a></li>
               <li><a href="/shopify-accessibility-audit/">Shopify accessibility audit</a></li>
               <li><a href="/shopify-accessibility-audit-cost/">Audit cost guide</a></li>
               <li><a href="mailto:hello@dardy.co">hello@dardy.co</a></li>
@@ -177,7 +182,7 @@ function Hero() {
     <section className="wrap hero">
       <h1>Your store looks fine. It doesn't sound fine.</h1>
       <div className="hero-intro">
-        <p>Blind shoppers hear your pages read aloud. Press play to hear what they hear. Dardy tests Shopify stores by hand and fixes the theme code, so every shopper can buy.</p>
+        <p>Blind shoppers hear your pages read aloud. Press play to hear what they hear. Dardy does Shopify accessibility audits by hand and fixes the theme code, so every shopper can buy.</p>
         <a href={MAIL_SCAN} className="btn btn-cream">Get 3 errors from your store, free</a>
       </div>
       <Listen />
@@ -344,6 +349,42 @@ function Pricing() {
 }
 
 /* ---------------------------------------------------------------- */
+/*  Who does the work, and the offer for agencies                     */
+/* ---------------------------------------------------------------- */
+function Founder() {
+  return (
+    <section id="founder" className="band">
+      <div className="wrap section split">
+        <h2>You work with one person: me.</h2>
+        <div className="points">
+          <div>
+            <h3>Eldi Halili, founder</h3>
+            <p>I test your store, write the report and answer your emails. Nobody passes you to a sales team.</p>
+          </div>
+          <div>
+            <h3>Dardy is new</h3>
+            <p>So I have no wall of client logos to show you. Judge the work instead. Send your store URL and I'll send back 3 real errors, free.</p>
+          </div>
+          <p><a href="/about/">More about me and how I work</a></p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Agencies() {
+  return (
+    <section className="wrap section">
+      <div className="callout callout-home on-light">
+        <h2>Do you run a Shopify agency?</h2>
+        <p>Offer accessibility audits and fixes under your own name. Dardy does the work and the client stays yours. The first audit is free, on one client site.</p>
+        <a href="/shopify-agencies/" className="btn btn-dark">See how it works for agencies</a>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- */
 /*  FAQ: native details, so it works with no JavaScript               */
 /* ---------------------------------------------------------------- */
 const FAQS = [
@@ -408,6 +449,8 @@ export default function Home() {
       <Sample />
       <Widgets />
       <Pricing />
+      <Founder />
+      <Agencies />
       <FAQ />
       <Contact />
     </Layout>

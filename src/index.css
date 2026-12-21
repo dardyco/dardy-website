@@ -212,3 +212,6 @@ main:focus { outline: none; }
 .table-box tbody tr { border-top: 1px solid var(--line); }
 .callout { margin-top: 80px; padding: clamp(26px, 4vw, 44px); border-radius: 28px; background: var(--coral); color: var(--plum); }
 .article .callout h2 { margin-top: 0; }
+.callout-home { margin-top: 0; }
+.callout p { margin-top: 16px; max-width: 36em; }
+.callout .btn { margin-top: 24px; }

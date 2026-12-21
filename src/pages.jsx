@@ -1,5 +1,5 @@
 import React from "react";
-import { Layout, MAIL_SCAN, MAIL_SNAPSHOT } from "./App.jsx";
+import { Layout, MAIL_AGENCY, MAIL_SCAN, MAIL_SNAPSHOT } from "./App.jsx";
 
 /* ---------------------------------------------------------------- */
 /*  Building blocks for text pages                                    */
@@ -39,7 +39,20 @@ function Table({ caption, head, rows }) {
   );
 }
 
-function Article({ label, title, lead, children }) {
+const STORE_OFFER = {
+  title: "See 3 real errors from your store",
+  text: "Send your store URL. We reply with 3 errors, screenshots, and a short note on how to fix each one. It is free. You do not need a call.",
+  cta: "Get my free check",
+  href: MAIL_SCAN,
+};
+const AGENCY_OFFER = {
+  title: "Start with one client site, free",
+  text: "Send the URL of one client store. You get the full report under your agency's name. Read it, then decide if you want to offer this to more clients.",
+  cta: "Send a client site",
+  href: MAIL_AGENCY,
+};
+
+function Article({ label, title, lead, byline = true, offer = STORE_OFFER, children }) {
   return (
     <Layout>
       <article className="article">
@@ -48,12 +61,12 @@ function Article({ label, title, lead, children }) {
         </nav>
         <h1>{title}</h1>
         <p className="lead">{lead}</p>
-        <p className="small soft">Last updated: <time dateTime="2026-12-16">December 16, 2026</time></p>
+        {byline && <p className="small soft">By <a href="/about/">Eldi Halili</a>. Last updated: <time dateTime="2026-12-21">December 21, 2026</time></p>}
         {children}
         <section className="callout on-light">
-          <h2>See 3 real errors from your store</h2>
-          <p>Send your store URL. We reply with 3 errors, screenshots, and a short note on how to fix each one. It is free. You do not need a call.</p>
-          <a href={MAIL_SCAN} className="btn btn-dark">Get my free check</a>
+          <h2>{offer.title}</h2>
+          <p>{offer.text}</p>
+          <a href={offer.href} className="btn btn-dark">{offer.cta}</a>
         </section>
       </article>
     </Layout>
@@ -216,6 +229,90 @@ export function CostPage() {
         "Then pay a person to test what a scanner cannot see.",
       ]} />
       <P>Our guide to a <A href="/shopify-accessibility-audit/">Shopify accessibility audit</A> shows 5 common errors with the code to fix them.</P>
+    </Article>
+  );
+}
+
+/* ---------------------------------------------------------------- */
+/*  /shopify-agencies/                                                */
+/* ---------------------------------------------------------------- */
+export function AgencyPage() {
+  return (
+    <Article
+      label="For agencies"
+      title="White-label accessibility audits for Shopify agencies"
+      lead="Your clients need accessible stores, and you may not have a person who tests for it. Dardy does the audit and the fixes under your agency's name. You sell the work, and the client stays yours. The first audit is free, on one client site."
+      byline={false}
+      offer={AGENCY_OFFER}
+    >
+      <H2>How it works</H2>
+      <List ordered items={[
+        <><strong>You send one client store.</strong> The URL is enough. We do not need a login for an audit.</>,
+        <><strong>We test it by hand.</strong> We check 5 key pages with a scanner, a keyboard and a screen reader, against WCAG 2.2 Level AA.</>,
+        <><strong>You get a report with your name on it.</strong> Each issue has the page, the rule, a screenshot and the fix.</>,
+        <><strong>You decide what happens next.</strong> Your developers can make the fixes from the report, or we can make them on a copy of the theme.</>,
+      ]} />
+
+      <H2>Who does what</H2>
+      <Table
+        caption="What your agency does and what Dardy does"
+        head={["Your agency", "Dardy"]}
+        rows={[
+          ["Talks to the client", "Stays in the background"],
+          ["Sets the price that the client pays", "Gives you a fixed price before work starts"],
+          ["Approves each change", "Tests, writes the report and fixes the theme code"],
+        ]}
+      />
+
+      <H2>When to offer it to a client</H2>
+      <List items={[
+        "Before a new theme goes live, when a fix costs the least",
+        "After a redesign or a migration to Shopify",
+        "When a client asks about accessibility and you need a clear answer",
+        "As part of a monthly care plan, because each new app or section can add errors",
+      ]} />
+
+      <H2>Questions from agencies</H2>
+      <H3>Will you contact our client?</H3>
+      <P>No. We talk only to you, unless you ask us to join a call.</P>
+      <H3>What does it cost after the free audit?</H3>
+      <P>We agree a fixed price for each site before work starts. For comparison, stores that come to us directly pay the <A href="/#pricing">prices on our home page</A>.</P>
+      <H3>Do you use an accessibility widget?</H3>
+      <P>No. We fix the theme code. We never sell or install a widget.</P>
+      <H3>Can we tell a client that the store is lawsuit-proof?</H3>
+      <P>No, and nobody can honestly promise that. You can say that a person tested the store against WCAG 2.2 AA, and show dated records of each test and fix.</P>
+      <P>To see what the audit covers, read our page about the <A href="/shopify-accessibility-audit/">Shopify accessibility audit</A>.</P>
+    </Article>
+  );
+}
+
+/* ---------------------------------------------------------------- */
+/*  /about/                                                           */
+/* ---------------------------------------------------------------- */
+export function AboutPage() {
+  return (
+    <Article
+      label="About"
+      title="Hi, I'm Eldi. I run Dardy."
+      lead="I'm Eldi Halili, the founder of Dardy. I test Shopify stores for accessibility and fix the theme code. I work from Tirana, Albania, mostly with online stores and Shopify agencies in the US."
+      byline={false}
+    >
+      <H2>Why I do this</H2>
+      <P>Many online stores look good and still block people. A blind shopper hears "button" where you see a cart icon. The fix is often one line of code, but first a person has to find it.</P>
+      <P>My background is in business informatics, and I'm finishing a master's degree in business analytics and AI. I use software to find errors fast. Then I check them by hand, because a scanner can't tell you if a person can buy.</P>
+
+      <H2>What you can expect</H2>
+      <List items={[
+        "You talk to me from the first email to the last fix.",
+        "I report only errors that I have confirmed on your page.",
+        "The price is fixed, and you know it before I start.",
+        "I tell you what I can't fix, such as code inside an app or most of Shopify's checkout.",
+        "I never sell or install an accessibility widget.",
+      ]} />
+
+      <H2>Dardy is new</H2>
+      <P>I don't have a long client list yet, and I won't pretend that I do. That is why you can see my work before you pay. Stores get 3 real errors free. Agencies get <A href="/shopify-agencies/">one free audit of a client site</A>.</P>
+      <P>Write to me at <A href="mailto:hello@dardy.co">hello@dardy.co</A>.</P>
     </Article>
   );
 }

@@ -1,65 +1,36 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
-import { C, serif, sans, Layout, MagneticButton, SectionLabel, MAIL_SCAN, MAIL_SNAPSHOT } from "./App.jsx";
+import { Layout, MAIL_AGENCY, MAIL_SCAN, MAIL_SNAPSHOT } from "./App.jsx";
 
 /* ---------------------------------------------------------------- */
-/*  Building blocks for text pages. No reveal animations here:       */
-/*  people come to these pages to read.                              */
+/*  Building blocks for text pages                                    */
 /* ---------------------------------------------------------------- */
-const link = { color: C.accent };
-
-function A({ href, children }) {
-  return <a href={href} className="underline underline-offset-4" style={link}>{children}</a>;
-}
-
-function H2({ id, children }) {
-  return (
-    <h2 id={id} className="mt-16 font-semibold text-[27px] sm:text-[32px] scroll-mt-[120px]" style={{ fontFamily: serif, color: C.ink, lineHeight: 1.2, letterSpacing: "-0.01em" }}>
-      {children}
-    </h2>
-  );
-}
-
-function H3({ children }) {
-  return <h3 className="mt-9 font-medium text-[19px]" style={{ fontFamily: serif, color: C.ink }}>{children}</h3>;
-}
-
-function P({ children, className = "" }) {
-  return <p className={`mt-4 text-[16px] leading-[1.75] ${className}`} style={{ color: C.text }}>{children}</p>;
-}
+const A = ({ href, children }) => <a href={href}>{children}</a>;
+const H2 = ({ children }) => <h2>{children}</h2>;
+const H3 = ({ children }) => <h3>{children}</h3>;
+const P = ({ children }) => <p>{children}</p>;
 
 function List({ items, ordered = false }) {
   const Tag = ordered ? "ol" : "ul";
-  return (
-    <Tag className={`mt-4 pl-5 flex flex-col gap-2.5 text-[16px] leading-[1.7] ${ordered ? "list-decimal" : "list-disc"}`} style={{ color: C.text }}>
-      {items.map((it, i) => <li key={i} className="pl-1">{it}</li>)}
-    </Tag>
-  );
+  return <Tag className="list">{items.map((it, i) => <li key={i}>{it}</li>)}</Tag>;
 }
 
 /* tabIndex makes the scrolling area reachable with a keyboard (WCAG 2.1.1). */
 function Code({ label, children }) {
-  return (
-    <pre tabIndex={0} role="region" aria-label={label} className="mt-4 p-5 rounded-xl overflow-x-auto text-[13px] leading-[1.7]" style={{ background: C.ink, color: "#F3E7D2", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>
-      <code>{children}</code>
-    </pre>
-  );
+  return <pre tabIndex={0} role="region" aria-label={label} className="code"><code>{children}</code></pre>;
 }
 
 function Table({ caption, head, rows }) {
   return (
-    <div tabIndex={0} role="region" aria-label={caption} className="mt-6 overflow-x-auto rounded-xl" style={{ background: C.surface, border: `1px solid ${C.line}` }}>
-      <table className={`w-full text-left text-[14.5px] ${head.length > 2 ? "min-w-[500px]" : ""}`} style={{ color: C.text }}>
+    <div tabIndex={0} role="region" aria-label={caption} className="table-box">
+      <table className={head.length > 2 ? "wide" : ""}>
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr>{head.map((h) => <th key={h} scope="col" className="px-5 py-3.5 font-medium text-[13px]" style={{ color: C.body }}>{h}</th>)}</tr>
+          <tr>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i} style={{ borderTop: `1px solid ${C.line}` }}>
-              {r.map((cell, j) => j === 0
-                ? <th key={j} scope="row" className="px-5 py-3.5 font-medium align-top">{cell}</th>
-                : <td key={j} className="px-5 py-3.5 align-top">{cell}</td>)}
+            <tr key={i}>
+              {r.map((cell, j) => j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>)}
             </tr>
           ))}
         </tbody>
@@ -68,27 +39,35 @@ function Table({ caption, head, rows }) {
   );
 }
 
-function Article({ label, title, lead, children }) {
+const STORE_OFFER = {
+  title: "See 3 real errors from your store",
+  text: "Send your store URL. We reply with 3 errors, screenshots, and a short note on how to fix each one. It is free. You do not need a call.",
+  cta: "Get my free check",
+  href: MAIL_SCAN,
+};
+const AGENCY_OFFER = {
+  title: "Start with one client site, free",
+  text: "Send the URL of one client store. You get the full report under your agency's name. Read it, then decide if you want to offer this to more clients.",
+  cta: "Send a client site",
+  href: MAIL_AGENCY,
+};
+
+function Article({ label, title, lead, byline = true, offer = STORE_OFFER, children }) {
   return (
     <Layout>
-      <article className="relative px-6 pt-40 pb-24">
-        <div className="max-w-[720px] mx-auto">
-          <nav aria-label="Breadcrumb" className="mb-8 text-[13.5px]" style={{ color: C.body }}>
-            <A href="/">Home</A> <span aria-hidden="true">/</span> <span aria-current="page">{label}</span>
-          </nav>
-          <SectionLabel>{label}</SectionLabel>
-          <h1 className="mt-3 font-semibold text-[36px] sm:text-[48px]" style={{ fontFamily: serif, color: C.ink, lineHeight: 1.1, letterSpacing: "-0.02em" }}>{title}</h1>
-          <p className="mt-6 text-[18px] leading-[1.7]" style={{ color: C.text }}>{lead}</p>
-          <p className="mt-4 text-[13.5px]" style={{ color: C.muted }}>
-            Last updated: <time dateTime="2026-12-16">December 16, 2026</time>
-          </p>
-          {children}
-          <section className="mt-20 rounded-2xl p-8 sm:p-10" style={{ background: C.surface, border: `1px solid ${C.line}` }}>
-            <h2 className="font-semibold text-[26px]" style={{ fontFamily: serif, color: C.ink, lineHeight: 1.2 }}>See 3 real errors from your store</h2>
-            <P>Send your store URL. We reply with 3 errors, screenshots, and a short note on how to fix each one. It is free. You do not need a call.</P>
-            <div className="mt-7"><MagneticButton href={MAIL_SCAN}>Get my free check <ArrowRight size={16} aria-hidden="true" /></MagneticButton></div>
-          </section>
-        </div>
+      <article className="article">
+        <nav aria-label="Breadcrumb" className="small soft">
+          <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">{label}</span>
+        </nav>
+        <h1>{title}</h1>
+        <p className="lead">{lead}</p>
+        {byline && <p className="small soft">By <a href="/about/">Eldi Halili</a>. Last updated: <time dateTime="2026-12-21">December 21, 2026</time></p>}
+        {children}
+        <section className="callout on-light">
+          <h2>{offer.title}</h2>
+          <p>{offer.text}</p>
+          <a href={offer.href} className="btn btn-dark">{offer.cta}</a>
+        </section>
       </article>
     </Layout>
   );
@@ -164,7 +143,7 @@ export function AuditPage() {
         "100% of the price credited to a Fix package if you upgrade within 30 days",
       ]} />
       <P>We can also make the fixes. We work on a copy of your theme, and nothing goes live until you approve it. Fix packages cost $1,500 to $3,500. See <A href="/#pricing">all prices</A>, or read <A href="/shopify-accessibility-audit-cost/">what accessibility audits cost</A>.</P>
-      <div className="mt-8"><MagneticButton href={MAIL_SNAPSHOT} variant="secondary">Order a Snapshot, $390</MagneticButton></div>
+      <a href={MAIL_SNAPSHOT} className="btn btn-line">Order a Snapshot, $390</a>
 
       <H2>What an audit cannot do</H2>
       <P>An audit does not make a store lawsuit-proof. No honest provider can promise that. It is also not legal advice. If you have a demand letter, talk to a lawyer first. We can then do the audit to support them.</P>
@@ -250,6 +229,90 @@ export function CostPage() {
         "Then pay a person to test what a scanner cannot see.",
       ]} />
       <P>Our guide to a <A href="/shopify-accessibility-audit/">Shopify accessibility audit</A> shows 5 common errors with the code to fix them.</P>
+    </Article>
+  );
+}
+
+/* ---------------------------------------------------------------- */
+/*  /shopify-agencies/                                                */
+/* ---------------------------------------------------------------- */
+export function AgencyPage() {
+  return (
+    <Article
+      label="For agencies"
+      title="White-label accessibility audits for Shopify agencies"
+      lead="Your clients need accessible stores, and you may not have a person who tests for it. Dardy does the audit and the fixes under your agency's name. You sell the work, and the client stays yours. The first audit is free, on one client site."
+      byline={false}
+      offer={AGENCY_OFFER}
+    >
+      <H2>How it works</H2>
+      <List ordered items={[
+        <><strong>You send one client store.</strong> The URL is enough. We do not need a login for an audit.</>,
+        <><strong>We test it by hand.</strong> We check 5 key pages with a scanner, a keyboard and a screen reader, against WCAG 2.2 Level AA.</>,
+        <><strong>You get a report with your name on it.</strong> Each issue has the page, the rule, a screenshot and the fix.</>,
+        <><strong>You decide what happens next.</strong> Your developers can make the fixes from the report, or we can make them on a copy of the theme.</>,
+      ]} />
+
+      <H2>Who does what</H2>
+      <Table
+        caption="What your agency does and what Dardy does"
+        head={["Your agency", "Dardy"]}
+        rows={[
+          ["Talks to the client", "Stays in the background"],
+          ["Sets the price that the client pays", "Gives you a fixed price before work starts"],
+          ["Approves each change", "Tests, writes the report and fixes the theme code"],
+        ]}
+      />
+
+      <H2>When to offer it to a client</H2>
+      <List items={[
+        "Before a new theme goes live, when a fix costs the least",
+        "After a redesign or a migration to Shopify",
+        "When a client asks about accessibility and you need a clear answer",
+        "As part of a monthly care plan, because each new app or section can add errors",
+      ]} />
+
+      <H2>Questions from agencies</H2>
+      <H3>Will you contact our client?</H3>
+      <P>No. We talk only to you, unless you ask us to join a call.</P>
+      <H3>What does it cost after the free audit?</H3>
+      <P>We agree a fixed price for each site before work starts. For comparison, stores that come to us directly pay the <A href="/#pricing">prices on our home page</A>.</P>
+      <H3>Do you use an accessibility widget?</H3>
+      <P>No. We fix the theme code. We never sell or install a widget.</P>
+      <H3>Can we tell a client that the store is lawsuit-proof?</H3>
+      <P>No, and nobody can honestly promise that. You can say that a person tested the store against WCAG 2.2 AA, and show dated records of each test and fix.</P>
+      <P>To see what the audit covers, read our page about the <A href="/shopify-accessibility-audit/">Shopify accessibility audit</A>.</P>
+    </Article>
+  );
+}
+
+/* ---------------------------------------------------------------- */
+/*  /about/                                                           */
+/* ---------------------------------------------------------------- */
+export function AboutPage() {
+  return (
+    <Article
+      label="About"
+      title="Hi, I'm Eldi. I run Dardy."
+      lead="I'm Eldi Halili, the founder of Dardy. I test Shopify stores for accessibility and fix the theme code. I work from Tirana, Albania. Dardy is for online stores and Shopify agencies in the US."
+      byline={false}
+    >
+      <H2>Why I do this</H2>
+      <P>Many online stores look good and still block people. A blind shopper hears "button" where you see a cart icon. The fix is often one line of code, but first a person has to find it.</P>
+      <P>My background is in business informatics, and I'm studying for a master's degree in business analytics and AI. I use software to find errors fast. Then I check them by hand, because a scanner can't tell you if a person can buy.</P>
+
+      <H2>What you can expect</H2>
+      <List items={[
+        "You talk to me from the first email to the last fix.",
+        "I report only errors that I have confirmed on your page.",
+        "The price is fixed, and you know it before I start.",
+        "I tell you what I can't fix, such as code inside an app or most of Shopify's checkout.",
+        "I never sell or install an accessibility widget.",
+      ]} />
+
+      <H2>Dardy is new</H2>
+      <P>I don't have a long client list yet, and I won't pretend that I do. That is why you can see my work before you pay. Stores get 3 real errors free. Agencies get <A href="/shopify-agencies/">one free audit of a client site</A>.</P>
+      <P>Write to me at <A href="mailto:hello@dardy.co">hello@dardy.co</A>.</P>
     </Article>
   );
 }

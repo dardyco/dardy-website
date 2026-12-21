@@ -294,12 +294,12 @@ export function AboutPage() {
     <Article
       label="About"
       title="Hi, I'm Eldi. I run Dardy."
-      lead="I'm Eldi Halili, the founder of Dardy. I test Shopify stores for accessibility and fix the theme code. I work from Tirana, Albania, mostly with online stores and Shopify agencies in the US."
+      lead="I'm Eldi Halili, the founder of Dardy. I test Shopify stores for accessibility and fix the theme code. I work from Tirana, Albania. Dardy is for online stores and Shopify agencies in the US."
       byline={false}
     >
       <H2>Why I do this</H2>
       <P>Many online stores look good and still block people. A blind shopper hears "button" where you see a cart icon. The fix is often one line of code, but first a person has to find it.</P>
-      <P>My background is in business informatics, and I'm finishing a master's degree in business analytics and AI. I use software to find errors fast. Then I check them by hand, because a scanner can't tell you if a person can buy.</P>
+      <P>My background is in business informatics, and I'm studying for a master's degree in business analytics and AI. I use software to find errors fast. Then I check them by hand, because a scanner can't tell you if a person can buy.</P>
 
       <H2>What you can expect</H2>
       <List items={[
